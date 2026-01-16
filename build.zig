@@ -83,6 +83,16 @@ pub fn build(b: *std.Build) void {
         }),
     });
 
+    // Setup glfw and opengl
+    exe.addIncludePath(.{ .cwd_relative = "/opt/homebrew/include" });
+    exe.addLibraryPath(.{ .cwd_relative = "/opt/homebrew/lib" });
+
+    exe.linkSystemLibrary("glfw");
+    exe.linkFramework("Cocoa");
+    exe.linkFramework("IOKit");
+    exe.linkFramework("CoreVideo");
+    exe.linkFramework("OpenGL");
+
     // This declares intent for the executable to be installed into the
     // install prefix when running `zig build` (i.e. when executing the default
     // step). By default the install prefix is `zig-out/` but can be overridden
